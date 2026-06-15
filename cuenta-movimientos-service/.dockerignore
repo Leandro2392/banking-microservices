@@ -1,0 +1,46 @@
+# ============================================================
+# .dockerignore - Cuenta-Movimientos Service
+# Excluir archivos innecesarios del contexto de Docker
+# ============================================================
+
+# Target directory (build artifacts)
+target/
+!target/*.jar
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Logs
+*.log
+logs/
+
+# Data
+data/
+*.db
+*.mv.db
+*.trace.db
+
+# Documentation
+README.md
+*.md
+
+# Docker
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar

@@ -1,0 +1,68 @@
+# Archivos de compilación
+target/
+build/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# Maven
+.mvn/
+!.mvn/wrapper/maven-wrapper.jar
+mvnw
+mvnw.cmd
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Sistema Operativo
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# Base de datos H2 local
+*.db
+data/
+*.mv.db
+*.trace.db
+
+# Archivos temporales
+*.tmp
+*.bak
+*.swp
+*~
+
+# Docker
+.docker/
+
+# Entornos virtuales
+venv/
+env/
+
+# Archivos de configuración local
+application-local.yml
+application-local.properties
+
+# Reportes de tests
+**/karate-reports/
+**/surefire-reports/
+
+# Archivos de contexto (privados)
+*-CONTEXT.md
+
+# Node modules (si se agrega frontend)
+node_modules/
+
+# Cobertura de tests
+coverage/
+*.exec

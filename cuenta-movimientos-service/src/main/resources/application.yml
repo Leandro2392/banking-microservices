@@ -1,0 +1,62 @@
+
+spring:
+  application:
+    name: cuenta-movimientos-service
+
+  datasource:
+    url: jdbc:h2:file:./data/cuentasdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: false
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+    consumer:
+      group-id: ms2-cuenta-consumer-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      properties:
+        spring.json.trusted.packages: "com.bank.cuenta.events"
+        max.poll.records: 10
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 3
+
+server:
+  port: 8082
+
+logging:
+  level:
+    com.bank.cuenta: DEBUG
+    org.springframework.web: INFO
+    org.hibernate: INFO
+    org.hibernate.orm.jdbc.bind: TRACE
+
+kafka:
+  topics:
+    cliente-events: banking.cliente.events
+    movimiento-events: banking.movimiento.events
+    cuentas-desactivacion-success: banking.cuentas.desactivacion.success
+    cuentas-desactivacion-failed: banking.cuentas.desactivacion.failed
