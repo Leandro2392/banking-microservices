@@ -8,6 +8,10 @@ Sistema bancario desarrollado con arquitectura de microservicios utilizando Spri
 
 Sistema bancario que permite la gestión completa de clientes, cuentas bancarias y movimientos (transacciones), implementado con dos microservicios independientes que se comunican de forma asíncrona.
 
+## Repositorio
+
+**github.com/Leandro2392/banking-microservices**
+
 ---
 
 ## Arquitectura
